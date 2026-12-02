@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/TSUKAS~1/AppData/Local/Temp/claude/74f89bf4bbac45d4/97b7e7ad-5f99-4342-ad5b-7f4ec4c460e1/scratchpad/serve.js", "C:/tsubusuka.github.io", "4000"],
+      "port": 4000
+    }
+  ]
+}

@@ -20,13 +20,16 @@
       <article class="article">
         <h1>note</h1>
         <p>備忘録</p>
-        {% assign notes = site.notes | sort: "date" | reverse %}
+        {% assign notes = site.html_pages | where_exp: "p", "p.path contains '_notes/'" | sort: "name" | reverse %}
         {% if notes.size > 0 %}
         <ul class="post-list">
           {% for note in notes %}
+          {% include note-meta.html note=note %}
           <li class="post-card">
-            <time class="post-meta" datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%Y-%m-%d' }}</time>
-            <a class="post-title" href="{{ note.url }}">{{ note.title }}</a>
+            {% if note_date != "" and note_date != note_title %}
+            <time class="post-meta" datetime="{{ note_date }}">{{ note_date }}</time>
+            {% endif %}
+            <a class="post-title" href="{{ note.url }}">{{ note_title }}</a>
           </li>
           {% endfor %}
         </ul>

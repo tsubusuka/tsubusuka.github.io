@@ -1,0 +1,14 @@
+{%- comment -%}
+  note のファイル名から日付とタイトルを決める。
+  使い方: include note-meta.html note=page → note_date / note_title が使えるようになる
+  タイトルの優先順: title: の指定 → 先頭の見出し → ファイル名の日付以降 → 日付
+{%- endcomment -%}
+{%- assign note_base = include.note.name | split: "." | first -%}
+{%- assign note_parts = note_base | split: "-" -%}
+{%- assign note_date = "" -%}
+{%- assign note_rest = note_base -%}
+{%- if note_parts.size >= 3 and note_parts[0].size == 4 and note_parts[1].size == 2 and note_parts[2].size == 2 -%}
+  {%- assign note_date = note_base | slice: 0, 10 -%}
+  {%- assign note_rest = note_base | slice: 11, 200 -%}
+{%- endif -%}
+{%- assign note_title = include.note.title | default: note_rest | default: note_date -%}

@@ -9,17 +9,23 @@ kramdown:
   input: GFM
   hard_wrap: true   # スマホで書いた改行をそのまま改行として表示する
 
-collections:
-  notes:
-    output: true
-    permalink: /note/:name/
+# _notes/ の .md を、先頭の「---」が無くても /note/ファイル名/ のページにする。
+# （collections だと「---」の無いファイルはページにならないため、通常ページとして読み込む）
+include:
+  - _notes
+
+optional_front_matter:
+  remove_originals: true   # 元の .md ファイル自体は公開しない
+
+titles_from_headings:
+  strip_title: true   # 先頭の見出しをタイトルに使ったら、本文側からは消す（二重表示の防止）
 
 defaults:
   - scope:
-      path: ""
-      type: notes
+      path: _notes
     values:
       layout: note
+      permalink: /note/:basename/
 
 exclude:
   - README.md
